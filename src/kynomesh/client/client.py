@@ -222,7 +222,7 @@ async def peer_client(name: str, *, card_headers: Mapping[str, str] | None = Non
     on the AgentCard fetch only, for a peer that protects its card. They are
     NOT attached to calls made through the client: authenticate each call
     yourself, with a `ClientCallContext(service_parameters=...)` per call or
-    an interceptor in `ClientConfig`. They are applied only when the client
+    an a2a-sdk client plugin. They are applied only when the client
     is first built; once it is cached, later `card_headers` are ignored. Call
     forget_peer(name) first to rebuild with new ones. Raises ValueError if a
     header is malformed.

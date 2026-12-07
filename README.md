@@ -338,6 +338,28 @@ async for response in a2a_client.send_message(request, context=context):
     ...
 ```
 
+To add a header to every call, use an a2a-sdk client plugin. Set it once at
+startup, before the first `peer_client()` call. It applies to all peers, so
+check `request.agent_card` if a header is for one peer only:
+
+```python
+from a2a import plugins
+from a2a.plugins import ClientPlugin, ClientRequest
+
+
+class AuthPlugin(ClientPlugin):
+    name = "auth"
+
+    async def before_client_request(self, request: ClientRequest) -> None:
+        request.context.service_parameters = {
+            **(request.context.service_parameters or {}),
+            "Authorization": f"Bearer {fresh_token()}",
+        }
+
+
+plugins.set_global(plugins.sequential(AuthPlugin()))
+```
+
 - Headers are applied when the client is first built. Clients are cached, so
   `card_headers` passed on later calls are ignored. After a token changes, call
   `client.forget_peer("fraud-check")` and then `peer_client(...)` again.

@@ -1,8 +1,8 @@
 """Headers (such as auth) to send on a peer's AgentCard fetch.
 
 The headers go on the card request only, never on calls made through the client.
-A caller authenticates each call itself, for example with a `ClientCallContext`
-or an interceptor passed in `ClientConfig`.
+A caller authenticates each call itself, with a `ClientCallContext` or an
+a2a-sdk client plugin.
 """
 
 from __future__ import annotations
