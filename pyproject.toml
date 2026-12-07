@@ -5,7 +5,7 @@ description = "Kynomesh Python SDK"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "a2a-sdk[http-server,grpc]>=1.1.2",
+    "a2a-sdk[http-server,grpc]>=1.4.0",
     "fastapi>=0.110",
     # Newer grpcio-health-checking releases generate protobuf 7.x gencode,
     # which conflicts with a2a-sdk's protobuf 6.x runtime requirement.
