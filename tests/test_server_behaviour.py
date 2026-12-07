@@ -1,4 +1,4 @@
-"""Server and client behaviour that changed in a2a-sdk 1.2 to 1.4, against a real server."""
+"""How a real kynomesh server and the peer client handle a2a-sdk edge cases and errors."""
 
 import asyncio
 import contextlib
