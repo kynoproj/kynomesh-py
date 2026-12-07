@@ -52,14 +52,17 @@ def hello_world_card() -> AgentCard:
             AgentInterface(
                 url="http://127.0.0.1:8088/a2a/jsonrpc",
                 protocol_binding=TransportProtocol.JSONRPC.value,
+                protocol_version="1.0",
             ),
             AgentInterface(
                 url="http://127.0.0.1:8088/a2a/rest",
                 protocol_binding=TransportProtocol.HTTP_JSON.value,
+                protocol_version="1.0",
             ),
             AgentInterface(
                 url="127.0.0.1:8089",
                 protocol_binding=TransportProtocol.GRPC.value,
+                protocol_version="1.0",
             ),
         ],
         default_input_modes=["text"],
