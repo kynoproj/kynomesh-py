@@ -110,13 +110,10 @@ def with_task_store(task_store: object) -> Option:
 
 
 def with_tracing(tracer_provider: object | None = None) -> Option:
-    """Emits OpenTelemetry spans for A2A server calls (opt-in).
+    """Emits OpenTelemetry spans for server calls, using a2a-sdk's OpenTelemetryPlugin.
 
-    Uses a2a-sdk's OpenTelemetryPlugin, which only creates spans: configure
-    the OpenTelemetry SDK and an exporter in the application. Spans come from
-    tracer_provider, or the global provider when omitted. Requires the
-    `kynomesh[telemetry]` extra; start() raises ImportError if it is missing.
-    Set A2A_OTEL_PLUGIN_ENABLED=false to turn the plugin into a no-op.
+    Spans come from tracer_provider, or the global provider if omitted. Needs
+    the `kynomesh[telemetry]` extra. Set A2A_OTEL_PLUGIN_ENABLED=false to disable.
     """
 
     def apply(o: _Options) -> None:
