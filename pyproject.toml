@@ -7,10 +7,8 @@ requires-python = ">=3.10"
 dependencies = [
     "a2a-sdk[http-server,grpc]>=1.4.0",
     "fastapi>=0.110",
-    # Newer grpcio-health-checking releases generate protobuf 7.x gencode,
-    # which conflicts with a2a-sdk's protobuf 6.x runtime requirement.
-    "grpcio-health-checking>=1.75,<1.77",
-    "protobuf>=6,<7",
+    "grpcio-health-checking>=1.75",
+    "protobuf>=6",
     "rfc8785>=0.1.4",
     "uvicorn>=0.30",
 ]
