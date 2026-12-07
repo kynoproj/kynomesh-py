@@ -39,7 +39,15 @@ import signal
 import uuid
 
 from a2a.server.agent_execution.agent_executor import AgentExecutor
-from a2a.types.a2a_pb2 import AgentCard, AgentInterface, Message, Part, Role
+from a2a.types.a2a_pb2 import (
+    AgentCapabilities,
+    AgentCard,
+    AgentInterface,
+    AgentSkill,
+    Message,
+    Part,
+    Role,
+)
 from a2a.utils.constants import TransportProtocol
 
 from kynomesh import server
@@ -67,14 +75,18 @@ def hello_world_card() -> AgentCard:
             AgentInterface(
                 url="http://127.0.0.1:8088/a2a/jsonrpc",
                 protocol_binding=TransportProtocol.JSONRPC.value,
+                protocol_version="1.0",
             ),
             AgentInterface(
                 url="127.0.0.1:8089",
                 protocol_binding=TransportProtocol.GRPC.value,
+                protocol_version="1.0",
             ),
         ],
         default_input_modes=["text"],
         default_output_modes=["text"],
+        capabilities=AgentCapabilities(),
+        skills=[AgentSkill(id="hello", name="Hello", description="Says hello", tags=["hello"])],
     )
 
 
@@ -125,18 +137,23 @@ def hello_world_card() -> AgentCard:
             AgentInterface(
                 url="http://127.0.0.1:8088/a2a/jsonrpc",
                 protocol_binding=TransportProtocol.JSONRPC.value,
+                protocol_version="1.0",
             ),
             AgentInterface(
                 url="http://127.0.0.1:8088/a2a/rest",
                 protocol_binding=TransportProtocol.HTTP_JSON.value,
+                protocol_version="1.0",
             ),
             AgentInterface(
                 url="127.0.0.1:8089",
                 protocol_binding=TransportProtocol.GRPC.value,
+                protocol_version="1.0",
             ),
         ],
         default_input_modes=["text"],
         default_output_modes=["text"],
+        capabilities=AgentCapabilities(),
+        skills=[AgentSkill(id="hello", name="Hello", description="Says hello", tags=["hello"])],
     )
 ```
 
