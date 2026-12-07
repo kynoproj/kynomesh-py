@@ -149,6 +149,25 @@ fronts your agent and rewrites these URLs to the externally reachable address
 before advertising it to peers, so you don't need to construct real addresses
 yourself.
 
+## Tracing (OpenTelemetry)
+
+Server-side tracing is opt-in. Install the extra and pass `with_tracing()`:
+
+```bash
+pip install "kynomesh[telemetry]"
+```
+
+```python
+await server.start(HelloWorldExecutor(), hello_world_card(), server.with_tracing())
+```
+
+This enables a2a-sdk's `OpenTelemetryPlugin`, which only creates spans. Configure
+the OpenTelemetry SDK and an exporter in your application. Spans come from the
+global tracer provider, or pass one with `with_tracing(tracer_provider)`. Set
+`A2A_OTEL_PLUGIN_ENABLED=false` to turn the plugin into a no-op.
+
+Enabling it also switches off a2a-sdk's deprecated legacy tracing.
+
 ## Health checks
 
 `server.start` always mounts two health endpoints, one per listener, so
