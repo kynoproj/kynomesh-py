@@ -151,19 +151,18 @@ yourself.
 
 ## Tracing (OpenTelemetry)
 
-Tracing is off by default. Install the extra and pass `with_tracing()`:
-
-```bash
-pip install "kynomesh[telemetry]"
-```
+Servers and peer clients pick up a2a-sdk's global plugin manager. To trace
+calls, install `a2a-sdk[telemetry]` and set it once at startup, before
+`server.start()` and the first `peer_client()` call:
 
 ```python
-await server.start(HelloWorldExecutor(), hello_world_card(), server.with_tracing())
+from a2a import plugins
+from a2a.plugins.otel import OpenTelemetryPlugin
+
+plugins.set_global(plugins.sequential(OpenTelemetryPlugin()))
 ```
 
-Configure the OpenTelemetry SDK and an exporter in your application. Spans use
-the global tracer provider, or pass one to `with_tracing(tracer_provider)`. Set
-`A2A_OTEL_PLUGIN_ENABLED=false` to disable.
+Configure the OpenTelemetry SDK and an exporter in your application.
 
 ## Health checks
 
