@@ -17,6 +17,8 @@ from dataclasses import dataclass
 import grpc
 import grpc.aio
 import uvicorn
+from a2a import plugins as a2a_plugins
+from a2a.plugins import PluginManager
 from a2a.server.agent_execution.agent_executor import AgentExecutor
 from a2a.server.request_handlers.default_request_handler_v2 import (
     DefaultRequestHandlerV2,
@@ -53,6 +55,8 @@ class _Options:
     shutdown_timeout: float = _DEFAULT_SHUTDOWN_TIMEOUT
     health: Health | None = None
     task_store: object | None = None
+    tracing: bool = False
+    tracer_provider: object | None = None
 
 
 class Option:
@@ -103,6 +107,28 @@ def with_task_store(task_store: object) -> Option:
     Defaults to an in-memory store, which does not survive process restarts.
     """
     return Option(lambda o: setattr(o, "task_store", task_store))
+
+
+def with_tracing(tracer_provider: object | None = None) -> Option:
+    """Emits OpenTelemetry spans for server calls, using a2a-sdk's OpenTelemetryPlugin.
+
+    Spans come from tracer_provider, or the global provider if omitted. Needs
+    the `kynomesh[telemetry]` extra. Set A2A_OTEL_PLUGIN_ENABLED=false to disable.
+    """
+
+    def apply(o: _Options) -> None:
+        o.tracing = True
+        o.tracer_provider = tracer_provider
+
+    return Option(apply)
+
+
+def _build_plugins(opts: _Options) -> PluginManager | None:
+    if not opts.tracing:
+        return None
+    from a2a.plugins.otel import OpenTelemetryPlugin
+
+    return a2a_plugins.sequential(OpenTelemetryPlugin(tracer_provider=opts.tracer_provider))
 
 
 def _build_http_app(
@@ -195,7 +221,10 @@ async def start(executor: AgentExecutor, card: AgentCard, *options: Option) -> N
 
     task_store = opts.task_store or InMemoryTaskStore()
     handler = DefaultRequestHandlerV2(
-        agent_executor=executor, task_store=task_store, agent_card=card
+        agent_executor=executor,
+        task_store=task_store,
+        agent_card=card,
+        plugins=_build_plugins(opts),
     )
     http_app, http_mounted = _build_http_app(handler, card, health)
     grpc_server, grpc_mounted = _build_grpc_server(handler, card, health)

@@ -15,8 +15,12 @@ dependencies = [
     "uvicorn>=0.30",
 ]
 
+[project.optional-dependencies]
+telemetry = ["a2a-sdk[telemetry]>=1.4.0"]
+
 [dependency-groups]
 dev = [
+    "opentelemetry-sdk>=1.33",
     "pytest>=8.0",
     "pytest-asyncio>=0.24",
     "pytest-cov>=5.0",
