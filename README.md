@@ -169,17 +169,36 @@ yourself.
 ## Tracing (OpenTelemetry)
 
 Servers and peer clients pick up a2a-sdk's global plugin manager. To trace
-calls, install `a2a-sdk[telemetry]` and set it once at startup, before
-`server.start()` and the first `peer_client()` call:
+calls, install the telemetry extra, the OpenTelemetry SDK and an OTLP exporter:
+
+```bash
+pip install "a2a-sdk[telemetry]" opentelemetry-sdk opentelemetry-exporter-otlp-proto-http
+```
+
+Then set up the provider and the plugin once at startup, before `server.start()`
+and the first `peer_client()` call:
 
 ```python
 from a2a import plugins
 from a2a.plugins.otel import OpenTelemetryPlugin
+from opentelemetry import trace
+from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import BatchSpanProcessor
+
+# The exporter reads the OTEL_* env vars set on the container.
+provider = TracerProvider()
+provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))
+trace.set_tracer_provider(provider)
 
 plugins.set_global(plugins.sequential(OpenTelemetryPlugin()))
 ```
 
-Configure the OpenTelemetry SDK and an exporter in your application.
+Set `OTEL_EXPORTER_OTLP_ENDPOINT` in the agent's `container.env`. The broker
+sidecar starts the parent span, and the plugin continues it from the incoming
+`traceparent`. See
+[Tracing](https://github.com/kynoproj/kynomesh/blob/main/docs/operations/tracing.md)
+for the broker setup and the full trace.
 
 ## Health checks
 
