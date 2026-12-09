@@ -175,8 +175,8 @@ calls, install the telemetry extra, the OpenTelemetry SDK and an OTLP exporter:
 pip install "a2a-sdk[telemetry]" opentelemetry-sdk opentelemetry-exporter-otlp-proto-http
 ```
 
-Then set up the provider and the plugin once at startup, before
-`server.start()` and the first `peer_client()` call:
+Then set up the provider and the plugin once at startup, before `server.start()`
+and the first `peer_client()` call:
 
 ```python
 from a2a import plugins
